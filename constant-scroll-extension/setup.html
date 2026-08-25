@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constant Scroll Page Recorder</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="icons/icon-48.png" alt="" width="42" height="42">
+      </div>
+      <h1>Constant Scroll Page Recorder</h1>
+    </header>
+
+    <section class="panel target-panel" aria-labelledby="targetLabel">
+      <div class="section-heading">
+        <label id="targetLabel" for="targetUrl">Target URL</label>
+        <span id="targetMode" class="status-tag">Auto</span>
+      </div>
+      <input id="targetUrl" class="url-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-describedby="targetUrlError">
+      <p id="targetUrlError" class="field-error" role="alert"></p>
+    </section>
+
+    <section class="panel queue-panel" aria-labelledby="sequenceTitle">
+      <div class="section-heading queue-heading">
+        <div class="heading-copy">
+          <h2 id="sequenceTitle">Next pages</h2>
+          <output id="pageCount">0 added</output>
+        </div>
+        <button id="clearPages" class="text-button" type="button" disabled>Clear</button>
+      </div>
+
+      <ol id="pageList" class="page-list" aria-label="Additional pages to record in order"></ol>
+
+      <button id="extractPages" class="secondary-button" type="button" disabled>Find navbar pages</button>
+
+      <form id="pageForm" class="page-form" novalidate>
+        <label for="pageUrl">Add a page</label>
+        <div class="page-entry-row">
+          <input id="pageUrl" class="url-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/page" aria-describedby="pageUrlError">
+          <button id="addPage" class="add-button" type="submit">Add</button>
+        </div>
+        <p id="pageUrlError" class="field-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel speed-panel" aria-labelledby="speedLabel">
+      <div class="section-heading">
+        <h2 id="speedLabel">Speed</h2>
+        <output id="speedValue">80 px/s</output>
+      </div>
+      <input id="speed" type="range" min="10" max="1000" value="80" step="5" aria-label="Scroll speed in pixels per second">
+    </section>
+
+    <section class="control-panel" aria-label="Recording and scrolling controls">
+      <button id="record" class="record-button" type="button" disabled>
+        <span class="record-dot" aria-hidden="true"></span>
+        <span id="recordLabel">Record page</span>
+      </button>
+
+      <div class="manual-controls">
+        <span class="manual-label">Manual</span>
+        <div class="manual-actions">
+          <button id="start" class="start-button" type="button">Start</button>
+          <button id="pause" type="button" disabled>Pause</button>
+          <button id="stop" type="button" disabled>Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite">Ready</p>
+  </main>
+  <script src="setup.js"></script>
+</body>
+</html>
